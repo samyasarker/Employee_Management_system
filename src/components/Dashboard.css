@@ -4,15 +4,12 @@
    
     font-family: Arial, sans-serif;
 }
- 
 .dashboard-container {
     display: flex;
     height: 100vh;
     background-color: white;
    
 }
- 
-
 .sidebar {
     width: 240px;
     background-color:#110e29;
@@ -24,7 +21,8 @@
 }
  
 .sidebar-title {
-    padding: 0 24 30px 24px;
+    display: center ;
+    justify-content: center;
 }
  
 .sidebar-title h2 {
@@ -106,8 +104,8 @@
 }
  
 .card-footer.positive { color: #17bf63; }
-.card-footer.info { color: #56abdf; }
-.card-footer.warning { color: rgb(201, 49, 49); }
+.card-footer.info { color:  #23e67a }
+.card-footer.warning { color:  #23e67a }
 .card-footer.action { color: #23e67a; }
  
 

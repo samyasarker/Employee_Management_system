@@ -3,9 +3,7 @@ import './Organization.css';
 
 export default function Organization() {
     return (
-        <div className="dashboard-container">
-    
-
+        <div className="dashboard-container"> 
             <main className="main-content">
                 <header className="content-header">
                     <h1>Organization chart</h1>
@@ -25,12 +23,10 @@ export default function Organization() {
                             </div>
                         </div>
 
-                       
+            
                         <div className="connector-vertical"></div>
-                        <div className="connector-horizontal-wrap">
+                        
                             <div className="connector-horizontal"></div>
-                        </div>
-
                 
                         <div className="org-level dept-level">
                             <div className="org-branch">

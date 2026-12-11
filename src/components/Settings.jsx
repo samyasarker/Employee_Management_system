@@ -64,7 +64,8 @@ export default function Settings() {
             </header>
  
             <div className="settings-container-card">
-                <h2 className="settings-section-title">Access &amp; reporting settings</h2>
+                <h2 className="settings-section-title">Access & 
+                    reporting settings</h2>
  
                 <div className="settings-list">
                     {settingsList.map((item) => (

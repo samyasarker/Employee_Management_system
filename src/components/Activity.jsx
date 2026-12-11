@@ -46,7 +46,7 @@ export default function Activity() {
         e.preventDefault();
         if (!logText.trim()) return;
  
-        const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const now = new Date().toLocaleTcimeString([], { hour: 'numeric', minute: '2-digit' });
         const newEntry = {
             id: Date.now(),
             name: 'You (Current User)',
@@ -65,7 +65,7 @@ export default function Activity() {
         <div className="activity-page">
             <header className="content-header">
                 <h1>Daily activity tracking</h1>
-                <p>Option A • sidebar workspace</p>
+                <p>Option A . sidebar workspace</p>
             </header>
  
             <div className="activity-container-card">
@@ -122,7 +122,7 @@ export default function Activity() {
                                 className="view-details-btn"
                                 onClick={() => setSelectedLog(item)}
                             >
-                                View details &rarr;
+                                View details
                             </button>
                         </div>
                     ))}
@@ -137,7 +137,7 @@ export default function Activity() {
                         <form onSubmit={handleSubmitLog}>
                             <textarea
                                 rows="4"
-                                placeholder="e.g., Finished the dashboard UI and reviewed pull requests..."
+                                placeholder="Finished the dashboard UI and reviewed pull requests..."
                                 value={logText}
                                 onChange={(e) => setLogText(e.target.value)}
                                 required
@@ -153,26 +153,9 @@ export default function Activity() {
                         </form>
                     </div>
                 </div>
-            )}
+            )}  
  
-            {selectedLog && (
-                <div className="modal-overlay" onClick={() => setSelectedLog(null)}>
-                    <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-                        <h3>{selectedLog.name} — {selectedLog.team}</h3>
-                        <p className={`status-badge ${selectedLog.isMissing ? 'missing' : 'submitted'}`}>
-                            {selectedLog.status}
-                        </p>
-                        <div className="log-detail-content">
-                            {selectedLog.details}
-                        </div>
-                        <div className="modal-actions">
-                            <button className="submit-log-btn" onClick={() => setSelectedLog(null)}>
-                                Close
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
+
         </div>
     );
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './People.css';
-import Dashboard from './Dashboard';
+
 
 function People() {
     const [search, setSearch] = useState('');
@@ -21,7 +21,7 @@ function People() {
     return (
         <div className="people-content">
             <h1>Employee directory and profile</h1>
-            <p className="subtitle">Option A • sidebar workspace</p>
+            <p className="subtitle">Option A . sidebar workspace</p>
 
             <div className="employee-box">
                 <div className="top-area">
@@ -46,7 +46,7 @@ function People() {
                             <div className="avatar">{employee.name.charAt(0)}</div>
                             <span>{employee.name}</span>
                         </div>
-                        <div>{employee.title} • {employee.team}</div>
+                        <div>{employee.title} . {employee.team}</div>
                         <div>{employee.manager}</div>
                         <div className="status">{employee.status}</div>
                     </div>
