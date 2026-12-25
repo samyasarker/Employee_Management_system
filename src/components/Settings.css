@@ -68,6 +68,25 @@
     white-space: nowrap;
 }
 
+.setting-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    justify-self: end;
+    white-space: nowrap;
+}
+
+.setting-status.connected {
+    color: #0f766e;
+}
+
+.setting-status.disconnected {
+    color: #b91c1c;
+}
+
+.setting-status.checking {
+    color: #64748b;
+}
+
 .settings-modal-overlay {
     position: fixed;
     inset: 0;
@@ -206,7 +225,8 @@
     }
 
     .setting-edit-btn,
-    .setting-readonly {
+    .setting-readonly,
+    .setting-status {
         justify-self: start;
         margin-top: 2px;
     }

@@ -245,62 +245,66 @@ export default function Dashboard({ user, onLogout }) {
                   <div className="card attention-card">
                     <h3>Needs attention</h3>
                     <ul>
-                      {isManagerOrAdmin && pendingReviews.length > 0 && (
-                        <li>
-                          <button
-                            type="button"
-                            className="attention-link"
-                            onClick={() => setActiveTab("activity")}
-                          >
-                            {pendingReviews.length} activity log
-                            {pendingReviews.length === 1 ? "" : "s"} awaiting review
-                          </button>
-                        </li>
-                      )}
-                      {isManagerOrAdmin && missingTeamLogs.length > 0 && (
-                        <li>
-                          <button
-                            type="button"
-                            className="attention-link"
-                            onClick={() => setActiveTab("activity")}
-                          >
-                            {missingTeamLogs.length} team activity log
-                            {missingTeamLogs.length === 1 ? "" : "s"} missing today
-                          </button>
-                        </li>
-                      )}
-                      {!submittedToday && (
-                        <li>
-                          <button
-                            type="button"
-                            className="attention-link"
-                            onClick={() => setActiveTab("activity")}
-                          >
-                            Submit your daily activity log
-                          </button>
-                        </li>
-                      )}
-                      {user?.role === "HR_ADMIN" &&
-                        unassignedManagers.length > 0 && (
+                      {isManagerOrAdmin ? (
+                        <>
                           <li>
                             <button
                               type="button"
                               className="attention-link"
-                              onClick={() => setActiveTab("people")}
+                              onClick={() => setActiveTab("activity")}
                             >
-                              {unassignedManagers.length} employee
-                              {unassignedManagers.length === 1 ? "" : "s"} without a
-                              manager
+                              {pendingReviews.length} approval
+                              {pendingReviews.length === 1 ? "" : "s"} awaiting
+                              you
                             </button>
                           </li>
-                        )}
-                      {submittedToday &&
-                        pendingReviews.length === 0 &&
-                        missingTeamLogs.length === 0 &&
-                        (user?.role !== "HR_ADMIN" ||
-                          unassignedManagers.length === 0) && (
-                          <li>Everything is up to date.</li>
-                        )}
+                          <li>
+                            <button
+                              type="button"
+                              className="attention-link"
+                              onClick={() => setActiveTab("activity")}
+                            >
+                              {missingTeamLogs.length} activity log
+                              {missingTeamLogs.length === 1 ? "" : "s"} missing
+                            </button>
+                          </li>
+                          <li>
+                            {user?.role === "HR_ADMIN" ? (
+                              <button
+                                type="button"
+                                className="attention-link"
+                                onClick={() => setActiveTab("people")}
+                              >
+                                {unassignedManagers.length} reporting line
+                                {unassignedManagers.length === 1 ? "" : "s"}{" "}
+                                unassigned
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                className="attention-link"
+                                onClick={() => setActiveTab("activity")}
+                              >
+                                {submittedToday
+                                  ? "Your daily log is submitted today"
+                                  : "Submit your daily activity log"}
+                              </button>
+                            )}
+                          </li>
+                        </>
+                      ) : (
+                        <li>
+                          <button
+                            type="button"
+                            className="attention-link"
+                            onClick={() => setActiveTab("activity")}
+                          >
+                            {submittedToday
+                              ? "Your daily log is submitted today"
+                              : "Submit your daily activity log"}
+                          </button>
+                        </li>
+                      )}
                     </ul>
                   </div>
                 </div>

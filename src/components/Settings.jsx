@@ -15,6 +15,7 @@ export default function Settings({ user }) {
 
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
+  const [loadingDepts, setLoadingDepts] = useState(true);
   const [health, setHealth] = useState('Checking...');
   const [activeModal, setActiveModal] = useState(null); // 'departments' | 'roles' | 'reporting'
   const [error, setError] = useState('');
@@ -74,6 +75,7 @@ export default function Settings({ user }) {
       } else {
         setHealth('Unavailable');
       }
+      setLoadingDepts(false);
     });
 
     return () => {
@@ -160,7 +162,9 @@ export default function Settings({ user }) {
           <div className="settings-row">
             <span className="setting-label">Departments</span>
             <span className="setting-value">
-              {departments.length > 0
+              {loadingDepts
+                ? 'Loading...'
+                : departments.length > 0
                 ? departments.map((d) => d.name).join(', ')
                 : 'No departments created yet'}
             </span>
@@ -210,7 +214,15 @@ export default function Settings({ user }) {
             <span className="setting-value">
               {user?.email} ({user?.role?.replace('_', ' ')}) · API: {health}
             </span>
-            <span className="setting-readonly">
+            <span
+              className={`setting-status ${
+                health === 'Unavailable'
+                  ? 'disconnected'
+                  : health === 'Checking...'
+                  ? 'checking'
+                  : 'connected'
+              }`}
+            >
               {health === 'Unavailable'
                 ? 'Disconnected'
                 : health === 'Checking...'

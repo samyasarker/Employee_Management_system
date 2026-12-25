@@ -246,7 +246,8 @@ function People({ user }) {
                   ? ` • ${deptById[employee.department_id]}`
                   : ''}
               </div>
-              <div>
+              <div className="employee-manager">
+                <span className="mobile-label">Manager: </span>
                 {employee.manager_id && empById[employee.manager_id]
                   ? empById[employee.manager_id].full_name
                   : '—'}

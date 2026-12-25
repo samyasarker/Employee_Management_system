@@ -7,6 +7,8 @@ import {
   getTeamActivityLogs,
   getActivityLogById,
   reviewActivityLog,
+  getEmployees,
+  getDepartments,
 } from '../api/ems';
 
 function getTodayDate() {
@@ -21,6 +23,7 @@ export default function Activity({ user }) {
   const [selectedDate, setSelectedDate] = useState(getTodayDate());
   const [teamLogs, setTeamLogs] = useState([]);
   const [myLogs, setMyLogs] = useState([]);
+  const [deptByEmpId, setDeptByEmpId] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -58,9 +61,24 @@ export default function Activity({ user }) {
         ? getTeamActivityLogs(selectedDate, 0, 100)
         : getMyActivityLogs(0, 50);
 
-    request
-      .then((data) => {
+    Promise.all([
+      request,
+      getEmployees(0, 100).catch(() => []),
+      getDepartments(0, 100).catch(() => []),
+    ])
+      .then(([data, empList, deptList]) => {
         if (!active) return;
+        const deptNameById = Object.fromEntries(
+          (Array.isArray(deptList) ? deptList : []).map((d) => [d.id, d.name])
+        );
+        const empDeptMap = Object.fromEntries(
+          (Array.isArray(empList) ? empList : []).map((emp) => [
+            emp.id,
+            emp.department_id ? deptNameById[emp.department_id] || '' : '',
+          ])
+        );
+        setDeptByEmpId(empDeptMap);
+
         if (view === 'team' && isManagerOrAdmin) {
           setTeamLogs(data);
         } else {
@@ -219,15 +237,16 @@ export default function Activity({ user }) {
             ) : (
               teamLogs.map((item) => {
                 const isMissing = item.status === 'missing';
+                const deptLabel = deptByEmpId[item.employee_id] || 'Team';
+                const reviewLabel = item.log?.review_status
+                  ? ` • ${item.log.review_status.replace('_', ' ')}`
+                  : '';
                 return (
                   <div className="activity-row" key={item.employee_id}>
                     <span className="emp-name">{item.full_name}</span>
                     <span className="emp-team">
-                      {item.log?.review_status
-                        ? item.log.review_status.replace('_', ' ')
-                        : isMissing
-                        ? '—'
-                        : 'Pending review'}
+                      {deptLabel}
+                      {reviewLabel}
                     </span>
                     <span
                       className={`emp-status ${

@@ -9,6 +9,14 @@ import {
   getMyActivityLogs,
 } from '../api/ems';
 
+function formatRole(role = '') {
+  if (role === 'HR_ADMIN') return 'HR Admin';
+  return role
+    .toLowerCase()
+    .replace('_', ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export default function Reports({ user }) {
   const isAdmin = user?.role === 'HR_ADMIN';
   const isManager = user?.role === 'MANAGER';
@@ -151,9 +159,9 @@ export default function Reports({ user }) {
                     <div className="reports-emp-email">{emp.email}</div>
                   </div>
                   <div>
-                    {emp.role.replace('_', ' ')}
+                    {formatRole(emp.role)}
                     {emp.department_id && deptNameById[emp.department_id]
-                      ? ` · ${deptNameById[emp.department_id]}`
+                      ? ` • ${deptNameById[emp.department_id]}`
                       : ''}
                   </div>
                   <div className={emp.is_active ? 'reports-active' : 'reports-inactive'}>

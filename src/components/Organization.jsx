@@ -3,42 +3,74 @@ import './Organization.css';
 import { getApiErrorMessage } from '../api/client';
 import { getOrganizationTree, getDepartments } from '../api/ems';
 
-function OrgBranch({ node, deptById, depth = 0 }) {
+function nodeMatchesQuery(node, deptById, query) {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const deptName = (node.department_id ? deptById[node.department_id] : '') || '';
+  const selfMatch =
+    node.full_name.toLowerCase().includes(q) ||
+    node.role.toLowerCase().includes(q) ||
+    deptName.toLowerCase().includes(q);
+  if (selfMatch) return true;
+  return (node.children || []).some((child) =>
+    nodeMatchesQuery(child, deptById, query)
+  );
+}
+
+function OrgBranch({ node, deptById, depth = 0, searchQuery = '' }) {
+  const [expanded, setExpanded] = useState(true);
   const nodeClass =
     depth === 0 ? 'ceo-node' : depth === 1 ? 'dept-node' : 'team-node';
   const deptName = node.department_id ? deptById[node.department_id] : null;
+  const visibleChildren = (node.children || []).filter((child) =>
+    nodeMatchesQuery(child, deptById, searchQuery)
+  );
+  const hasChildren = visibleChildren.length > 0;
+  const isExpanded = searchQuery ? true : expanded;
 
   return (
-    <div className="org-branch">
-      {depth > 0 && <div className="branch-line-top"></div>}
-      <div className={`org-node ${nodeClass}`}>
-        <span className="node-role">
-          {deptName || node.role.replace('_', ' ')}
-        </span>
-        <span className="node-divider">|</span>
-        <span className="node-name">{node.full_name}</span>
+    <div
+      className={`org-branch ${depth === 0 ? 'is-root' : ''} ${
+        visibleChildren.length === 1 ? 'single-child' : ''
+      }`}
+    >
+      <div className="org-node-wrap">
+        <div
+          className={`org-node ${nodeClass} ${hasChildren ? 'expandable' : ''}`}
+          onClick={() => {
+            if (hasChildren && !searchQuery) setExpanded((prev) => !prev);
+          }}
+          title={hasChildren ? 'Click to expand or collapse team' : undefined}
+        >
+          <span className="node-role">
+            {deptName || node.role.replace('_', ' ')}
+          </span>
+          <span className="node-divider">|</span>
+          <span className="node-name">{node.full_name}</span>
+          {hasChildren && (
+            <span className="node-toggle" aria-hidden="true">
+              {isExpanded ? '−' : `+${visibleChildren.length}`}
+            </span>
+          )}
+        </div>
       </div>
 
-      {node.children && node.children.length > 0 && (
-        <>
-          <div className="connector-vertical"></div>
-          {node.children.length > 1 && (
-            <div
-              className="connector-horizontal"
-              style={{ width: `calc(100% - ${100 / node.children.length}%)` }}
-            ></div>
-          )}
-          <div className="org-children-row">
-            {node.children.map((child) => (
-              <OrgBranch
-                key={child.id}
-                node={child}
-                deptById={deptById}
-                depth={depth + 1}
-              />
-            ))}
-          </div>
-        </>
+      {hasChildren && isExpanded && (
+        <div
+          className={`org-children-row ${
+            visibleChildren.length === 1 ? 'is-single' : ''
+          }`}
+        >
+          {visibleChildren.map((child) => (
+            <OrgBranch
+              key={child.id}
+              node={child}
+              deptById={deptById}
+              depth={depth + 1}
+              searchQuery={searchQuery}
+            />
+          ))}
+        </div>
       )}
     </div>
   );
@@ -47,6 +79,7 @@ function OrgBranch({ node, deptById, depth = 0 }) {
 export default function Organization() {
   const [tree, setTree] = useState([]);
   const [departments, setDepartments] = useState([]);
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -72,6 +105,9 @@ export default function Organization() {
   }, []);
 
   const deptById = Object.fromEntries(departments.map((d) => [d.id, d.name]));
+  const visibleRoots = tree.filter((rootNode) =>
+    nodeMatchesQuery(rootNode, deptById, search.trim())
+  );
 
   return (
     <div className="org-page">
@@ -83,21 +119,31 @@ export default function Organization() {
       {error && <p className="org-error">{error}</p>}
 
       <section className="org-card">
-        <h2>Company reporting structure</h2>
+        <div className="org-card-header">
+          <h2>Company reporting structure</h2>
+          <input
+            type="text"
+            className="org-search-input"
+            placeholder="Search people or teams..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
 
         {loading ? (
           <p className="org-empty">Loading organization tree...</p>
-        ) : tree.length === 0 ? (
+        ) : visibleRoots.length === 0 ? (
           <p className="org-empty">No organization structure available yet.</p>
         ) : (
           <div className="org-tree-wrapper">
             <div className="org-roots">
-              {tree.map((rootNode) => (
+              {visibleRoots.map((rootNode) => (
                 <OrgBranch
                   key={rootNode.id}
                   node={rootNode}
                   deptById={deptById}
                   depth={0}
+                  searchQuery={search.trim()}
                 />
               ))}
             </div>

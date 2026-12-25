@@ -138,6 +138,12 @@
     color: #64748b;
 }
 
+.mobile-label {
+    display: none;
+    color: #64748b;
+    font-weight: 500;
+}
+
 .status {
     color: #0f766e;
     font-weight: 500;
@@ -260,6 +266,14 @@
     margin-top: 2px;
 }
 
+.profile-field-value.status {
+    color: #0f766e;
+}
+
+.profile-field-value.status.inactive {
+    color: #b91c1c;
+}
+
 .profile-activity-title {
     font-size: 14px;
     font-weight: 700;
@@ -315,5 +329,9 @@
 
     .profile-grid {
         grid-template-columns: 1fr;
+    }
+
+    .mobile-label {
+        display: inline;
     }
 }
