@@ -1,14 +1,8 @@
 import axios from 'axios';
 
-const isLocalhost =
-  typeof window !== 'undefined' &&
-  (window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1');
-
-const BASE_URL =
-  import.meta.env.DEV || isLocalhost
-    ? ''
-    : (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+// Use same-origin `/api/...` requests so Vite (dev/preview) and Vercel (`vercel.json` rewrites)
+// proxy traffic to the backend without browser CORS errors.
+const BASE_URL = '';
 
 export const tokenStorage = {
   getAccessToken: () => localStorage.getItem('access_token'),

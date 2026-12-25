@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://employee-management-system-virid-eta-96.vercel.app/api/:path*"
+    }
+  ]
+}
