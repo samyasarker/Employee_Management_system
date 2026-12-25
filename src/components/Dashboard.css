@@ -1,246 +1,359 @@
 * {
     margin: 0;
     padding: 0;
-   
-    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
+
 .dashboard-container {
     display: flex;
-    height: 100vh;
-    background-color: white;
-   
+    min-height: 100vh;
+    background-color: #f8fafc;
 }
+
 .sidebar {
-    width: 240px;
-    background-color:#110e29;
-    color: white;
+    width: 220px;
+    background-color: #132337;
+    color: #ffffff;
     display: flex;
     flex-direction: column;
-    padding: 24px 0;
-    
+    padding: 24px 0 20px;
+    flex-shrink: 0;
 }
- 
+
 .sidebar-title {
-    display: center ;
-    justify-content: center;
+    padding: 0 20px 20px;
 }
- 
+
 .sidebar-title h2 {
-    font-size: 18px;
-    letter-spacing: 1px;
+    font-size: 16px;
+    letter-spacing: 0.8px;
     font-weight: 700;
+    color: #ffffff;
 }
- 
+
 .sidebar-title span {
-    font-size: 11px;
-    color: #8a9ba8;
-    letter-spacing: 0.5px;
+    display: block;
+    font-size: 10px;
+    color: #7c93ad;
+    letter-spacing: 1px;
+    margin-top: 2px;
 }
- 
+
 .sidebar-menu {
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    padding: 0 12px;
+    flex: 1;
 }
- 
+
 .sidebar-menu li a {
     display: block;
-    padding: 12px 24px;
-    color:white;
+    padding: 10px 14px;
+    color: #c5d3e0;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-menu li a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-menu li.active a {
+    color: #ffffff;
+    background-color: #243b53;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    padding: 16px 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 16px;
+}
+
+.sidebar-user {
+    margin-bottom: 10px;
+}
+
+.sidebar-user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sidebar-user-role {
+    font-size: 11px;
+    color: #8ea4bc;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
 }
 
 .main-content {
     flex: 1;
-    padding: 30px 40px;
+    padding: 32px 40px;
+    overflow-x: auto;
+    max-width: 1360px;
 }
- 
+
 .content-header h1 {
-    font-size: 26px;
-    color: black;
+    font-size: 28px;
+    color: #0f172a;
     font-weight: 700;
+    letter-spacing: -0.3px;
 }
- 
+
 .content-header p {
     font-size: 13px;
-    color: #666;
+    color: #64748b;
     margin-top: 4px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
- 
+
+.overview-note {
+    font-size: 13.5px;
+    color: #64748b;
+}
+
 .metrics-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-bottom: 25px;
+    gap: 18px;
+    margin-bottom: 22px;
 }
- 
+
 .metric-card {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid white;
+    background: #ffffff;
+    padding: 20px 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
 }
- 
+
 .card-title {
     font-size: 11px;
     font-weight: 600;
-    color: #657786;
-    letter-spacing: 0.5px;
+    color: #64748b;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
 }
- 
+
 .metric-card h2 {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 700;
-    color:black;
-    margin: 8px 0;
+    color: #0f172a;
+    margin: 8px 0 6px;
+    line-height: 1.1;
 }
- 
+
 .card-footer {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 500;
+    color: #0f766e;
 }
- 
-.card-footer.positive { color: #17bf63; }
-.card-footer.info { color:  #23e67a }
-.card-footer.warning { color:  #23e67a }
-.card-footer.action { color: #23e67a; }
- 
+
+.card-footer.positive { color: #0f766e; }
+.card-footer.info { color: #0f766e; }
+.card-footer.warning { color: #0f766e; }
+.card-footer.action { color: #0f766e; }
 
 .bottom-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 20px;
+    gap: 18px;
 }
- 
+
 .card {
-    background: white;
-    padding: 24px;
-    border-radius: 8px;
-    border: 1px solid white;
+    background: #ffffff;
+    padding: 24px 26px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
 }
- 
+
 .card h3 {
     font-size: 16px;
     font-weight: 700;
-    color: black;
-    margin-bottom: 20px;
+    color: #0f172a;
+    margin-bottom: 22px;
 }
- 
+
 .progress-item {
     display: flex;
     align-items: center;
-    margin-bottom: 16px;
-    font-size: 13px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
 }
- 
+
+.progress-item:last-child {
+    margin-bottom: 4px;
+}
+
 .dept-name {
-    width: 110px;
-    color: #333;
+    width: 120px;
+    color: #475569;
     font-weight: 500;
+    flex-shrink: 0;
 }
- 
+
 .progress-bar-bg {
     flex: 1;
-    height: 8px;
-    background-color:white;
-    border-radius: 4px;
-    margin: 0 15px;
+    height: 12px;
+    background-color: #eef2f6;
+    border-radius: 999px;
+    margin: 0 18px;
     overflow: hidden;
 }
- 
+
 .progress-bar-fill {
     height: 100%;
-    background-color: #1f8a70;
-    border-radius: 4px;
+    background-color: #158a7a;
+    border-radius: 999px;
+    transition: width 0.3s ease;
 }
- 
+
 .percentage {
-    width: 35px;
+    width: 38px;
     text-align: right;
-    color: #657786;
-    font-weight: 600;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 13px;
 }
+
 .attention-card ul {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
- 
+
 .attention-card li {
-    font-size: 13px;
-    color: #333;
+    font-size: 13.5px;
+    color: #475569;
     position: relative;
     padding-left: 14px;
+    line-height: 1.45;
 }
- 
+
 .attention-card li::before {
     content: "•";
     position: absolute;
     left: 0;
-    color: #657786;
-    font-weight: bold;
+    color: #64748b;
+    font-weight: 700;
 }
- 
+
+.attention-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #475569;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.45;
+}
+
+.attention-link:hover {
+    color: #0f766e;
+    text-decoration: underline;
+}
+
 @media (max-width: 1024px) {
     .metrics-grid {
-        grid-template-columns: repeat(2, 1fr); 
+        grid-template-columns: repeat(2, 1fr);
     }
- 
+
     .bottom-grid {
-        grid-template-columns: 1fr; 
+        grid-template-columns: 1fr;
     }
 }
+
 @media (max-width: 768px) {
     .dashboard-container {
         flex-direction: column;
         height: auto;
         overflow: auto;
     }
- 
+
     .sidebar {
         width: 100%;
-        padding: 15px 0;
+        padding: 14px 0;
     }
- 
+
+    .sidebar-title {
+        padding: 0 16px 12px;
+    }
+
     .sidebar-menu {
         flex-direction: row;
         overflow-x: auto;
-        padding: 0 15px;
-        gap: 8px;
+        padding: 0 12px;
+        gap: 6px;
     }
- 
+
     .sidebar-menu li a {
         padding: 8px 14px;
         white-space: nowrap;
-        border-left: none;
-        border-bottom: 3px solid transparent;
-        border-radius: 4px;
     }
 
- 
+    .sidebar-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px 0;
+    }
+
+    .sidebar-user {
+        margin-bottom: 0;
+    }
+
+    .logout-btn {
+        width: auto;
+        padding: 6px 14px;
+    }
+
     .main-content {
-        padding: 20px 15px;
+        padding: 20px 16px;
     }
- 
+
     .metrics-grid {
-        grid-template-columns: 1fr; 
+        grid-template-columns: 1fr;
     }
- 
+
     .progress-item {
         flex-direction: column;
         align-items: flex-start;
         gap: 6px;
     }
- 
+
     .progress-bar-bg {
         width: 100%;
         margin: 0;
     }
- 
+
     .percentage {
         align-self: flex-end;
     }

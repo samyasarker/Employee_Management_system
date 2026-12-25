@@ -97,6 +97,33 @@ html, body {
 .login-btn:hover {
     background-color: #0000cc;
 }
+
+.login-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.form-error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.form-success {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    text-align: left;
+}
  
 .forgot-password-container {
     margin-top: 25px;

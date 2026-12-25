@@ -1,73 +1,109 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './Organization.css';
+import { getApiErrorMessage } from '../api/client';
+import { getOrganizationTree, getDepartments } from '../api/ems';
+
+function OrgBranch({ node, deptById, depth = 0 }) {
+  const nodeClass =
+    depth === 0 ? 'ceo-node' : depth === 1 ? 'dept-node' : 'team-node';
+  const deptName = node.department_id ? deptById[node.department_id] : null;
+
+  return (
+    <div className="org-branch">
+      {depth > 0 && <div className="branch-line-top"></div>}
+      <div className={`org-node ${nodeClass}`}>
+        <span className="node-role">
+          {deptName || node.role.replace('_', ' ')}
+        </span>
+        <span className="node-divider">|</span>
+        <span className="node-name">{node.full_name}</span>
+      </div>
+
+      {node.children && node.children.length > 0 && (
+        <>
+          <div className="connector-vertical"></div>
+          {node.children.length > 1 && (
+            <div
+              className="connector-horizontal"
+              style={{ width: `calc(100% - ${100 / node.children.length}%)` }}
+            ></div>
+          )}
+          <div className="org-children-row">
+            {node.children.map((child) => (
+              <OrgBranch
+                key={child.id}
+                node={child}
+                deptById={deptById}
+                depth={depth + 1}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function Organization() {
-    return (
-        <div className="dashboard-container"> 
-            <main className="main-content">
-                <header className="content-header">
-                    <h1>Organization chart</h1>
-                    <p>Option A . sidebar workspace</p>
-                </header>
+  const [tree, setTree] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-                <section className="org-card">
-                    <h2>Company reporting structure</h2>
+  useEffect(() => {
+    const loadOrg = async () => {
+      setLoading(true);
+      setError('');
+      try {
+        const [treeData, deptList] = await Promise.all([
+          getOrganizationTree(),
+          getDepartments(0, 100),
+        ]);
+        setTree(treeData);
+        setDepartments(deptList);
+      } catch (err) {
+        setError(getApiErrorMessage(err));
+      } finally {
+        setLoading(false);
+      }
+    };
 
-                    <div className="org-tree-wrapper">
-    
-                        <div className="org-level top-level">
-                            <div className="org-node ceo-node">
-                                <span className="node-role">CEO</span>
-                                <span className="node-divider">|</span>
-                                <span className="node-name">Alex Morgan</span>
-                            </div>
-                        </div>
+    loadOrg();
+  }, []);
 
-            
-                        <div className="connector-vertical"></div>
-                        
-                            <div className="connector-horizontal"></div>
-                
-                        <div className="org-level dept-level">
-                            <div className="org-branch">
-                                <div className="branch-line-top"></div>
-                                <div className="org-node dept-node">
-                                    <span className="node-role">HR</span>
-                                    <span className="node-divider">|</span>
-                                    <span className="node-name">Jamie Lee</span>
-                                </div>
-                            </div>
+  const deptById = Object.fromEntries(departments.map((d) => [d.id, d.name]));
 
-                            <div className="org-branch has-child">
-                                <div className="branch-line-top"></div>
-                                <div className="org-node dept-node">
-                                    <span className="node-role">Engineering</span>
-                                    <span className="node-divider">|</span>
-                                    <span className="node-name">R. Patel</span>
-                                </div>
+  return (
+    <div className="org-page">
+      <header className="content-header">
+        <h1>Organization chart</h1>
+        <p>Option A • sidebar workspace</p>
+      </header>
 
-                              
-                                <div className="sub-connector-vertical"></div>
+      {error && <p className="org-error">{error}</p>}
 
-                                <div className="org-node team-node">
-                                    <span className="node-role">Software team</span>
-                                    <span className="node-divider">|</span>
-                                    <span className="node-name">8 people</span>
-                                </div>
-                            </div>
+      <section className="org-card">
+        <h2>Company reporting structure</h2>
 
-                            <div className="org-branch">
-                                <div className="branch-line-top"></div>
-                                <div className="org-node dept-node">
-                                    <span className="node-role">Operations</span>
-                                    <span className="node-divider">|</span>
-                                    <span className="node-name">C. Chen</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </main>
-        </div>
-    );
+        {loading ? (
+          <p className="org-empty">Loading organization tree...</p>
+        ) : tree.length === 0 ? (
+          <p className="org-empty">No organization structure available yet.</p>
+        ) : (
+          <div className="org-tree-wrapper">
+            <div className="org-roots">
+              {tree.map((rootNode) => (
+                <OrgBranch
+                  key={rootNode.id}
+                  node={rootNode}
+                  deptById={deptById}
+                  depth={0}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
 }
